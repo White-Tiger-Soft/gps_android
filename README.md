@@ -1,15 +1,67 @@
 # gps_android
 
-A new Flutter plugin project.
+Flutter-плагин для Android: показывает системный диалог включения геолокации
+и сообщает результат в Dart.
 
-## Getting Started
+## Возможности
 
-This project is a starting point for a Flutter
-[plug-in package](https://flutter.dev/to/develop-plugins),
-a specialized package that includes platform-specific implementation code for
-Android and/or iOS.
+- Если геолокация уже включена — сразу возвращает `true`.
+- Если выключена — открывает системный диалог «Включить геолокацию?».
+- Если пользователь включил геолокацию — возвращает `true`.
+- Если отказался — возвращает `false`.
+- На других платформах и при ошибках возвращает `null`.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Плагин не запрашивает разрешение на доступ к геолокации: он только управляет
+системной настройкой «Местоположение». Разрешение приложению нужно объявлять
+самостоятельно, если оно получает координаты.
 
+## API
+
+```dart
+Future<bool?> GpsAndroid.enableGPS()
+```
+
+| Результат | Значение |
+|---|---|
+| `true` | Геолокация включена |
+| `false` | Пользователь отказался включать |
+| `null` | Не Android, плагин недоступен или произошла ошибка |
+
+## Использование
+
+```dart
+final enabled = await GpsAndroid.enableGPS();
+
+if (enabled == true) {
+  // можно запрашивать координаты
+}
+```
+
+## Требования
+
+- Android: `minSdk 24`, `compileSdk 36`.
+- На устройстве должны быть сервисы Google Play
+  (`com.google.android.gms:play-services-location`).
+
+## Разработка
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+
+cd example
+flutter pub get
+flutter run
+```
+
+Нативные тесты плагина:
+
+```bash
+cd example/android
+./gradlew :gps_android:testDebugUnitTest
+```
+
+## Лицензия
+
+См. [LICENSE](LICENSE).

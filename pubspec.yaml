@@ -1,10 +1,10 @@
 name: gps_android
-description: "Gps android enable"
-version: 0.0.1
-homepage:
+description: "Flutter-плагин для включения геолокации через системный диалог Android."
+version: 0.1.0
+repository: https://github.com/White-Tiger-Soft/gps_android
 
 environment:
-  sdk: ^3.5.3
+  sdk: ^3.13.0
   flutter: '>=3.3.0'
 
 dependencies:
@@ -14,10 +14,11 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_lints: ^6.0.0
 
 flutter:
   plugin:
     platforms:
       android:
-        package: com.example.gps_android
+        package: com.whitetigersoft.gps_android
         pluginClass: GpsAndroidPlugin

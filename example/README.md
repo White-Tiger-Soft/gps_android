@@ -1,16 +1,17 @@
 # gps_android_example
 
-Demonstrates how to use the gps_android plugin.
+Демонстрационное приложение для плагина [`gps_android`](../README.md).
 
-## Getting Started
+На главном экране — кнопка «Включить геолокацию». Она вызывает
+`GpsAndroid.enableGPS()` и показывает результат:
 
-This project is a starting point for a Flutter application.
+- «Геолокация включена» — пользователь включил геолокацию или она уже была включена;
+- «Пользователь отказался включать геолокацию» — системный диалог закрыт отказом;
+- «Не удалось включить геолокацию» — ошибка платформы (подробности в логах).
 
-A few resources to get you started if this is your first Flutter project:
+## Запуск
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter run
+```
